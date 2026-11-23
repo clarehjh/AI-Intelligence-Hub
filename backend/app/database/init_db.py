@@ -26,6 +26,5 @@ from app.models.crawler_task import CrawlerTask
 from app.models.news_analysis_record import NewsAnalysisRecord
 from app.models.news_source import NewsSource
 
-
 def init_db():
     Base.metadata.create_all(bind=engine)

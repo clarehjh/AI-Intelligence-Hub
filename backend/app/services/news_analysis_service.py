@@ -16,8 +16,8 @@ from app.models.news_analysis_record import NewsAnalysisRecord
 from app.services.news_agent import analyze_news
 from app.config import settings
 from app.services.hot_news_service import get_top_hot_news
-
-
+import time
+import os
 def analyze_news_by_id(db: Session, news_id: int):
     # 1. 根据 ID 查询新闻
     news = db.query(News).filter(News.id == news_id).first()
@@ -175,17 +175,22 @@ async def analyze_hot_news(db: Session, limit: int = 10):
                 content = (news.content or "")[:3000]
 
             async with semaphore:
+                start_time = time.time()
+                print(f"开始分析：{news.title}，时间：{start_time:.2f}")
                 analysis = await asyncio.to_thread(
                     analyze_news,
                     title=news.title,
                     summary=news.summary or "",
                     content=content,
                 )
-
+                end_time = time.time()
+                print(f"分析完成：{news.title}，耗时：{end_time - start_time:.2f} 秒")
             return item, analysis, None
 
         except Exception as e:
-            return item, None, str(e)
+              end_time = time.time()
+              print(f"分析失败：{news.title}，耗时：{end_time - start_time:.2f} 秒，错误：{e}")
+              return item, None, str(e)
 
     # 5. 并发执行模型分析
     tasks = [analyze_one(item, news) for item, news in pending_news]
