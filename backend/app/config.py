@@ -4,9 +4,8 @@ version:
 Author: Huangjiahui
 Date: 2026-11-20 17:09:07
 LastEditors: Huangjiahui
-LastEditTime: 2026-11-20 17:36:48
+LastEditTime: 2026-11-27 18:14:24
 """
-
 
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
@@ -14,7 +13,8 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 class Settings(BaseSettings):
     APP_NAME: str = "AI Intelligence Hub"
     APP_ENV: str = "development"
-
+    RERANK_BASE_URL: str = "https://dashscope.aliyuncs.com/compatible-mode/v1"
+    RERANK_MODEL: str = "qwen3-rerank"
     LLM_PROVIDER: str = "qwen"
     LLM_MODEL: str = "qwen3.7-flash"
     LLM_BASE_URL: str = "https://dashscope.aliyuncs.com/compatible-mode/v1"
